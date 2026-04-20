@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career App</title>
+</head>
+<body>
+
+<h1>Career Opportunities</h1>
+
+<h2>Add Job</h2>
+<input id="title" placeholder="Job Title">
+<input id="company" placeholder="Company">
+<button onclick="addJob()">Add Job</button>
+
+<h2>Jobs List</h2>
+<ul id="jobs"></ul>
+
+<script>
+function loadJobs() {
+    fetch('/jobs')
+    .then(res => res.json())
+    .then(data => {
+        let list = document.getElementById('jobs');
+        list.innerHTML = '';
+        data.forEach(job => {
+            let li = document.createElement('li');
+            li.innerText = job.title + " - " + job.company;
+            list.appendChild(li);
+        });
+    });
+}
+
+function addJob() {
+    fetch('/jobs', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            title: document.getElementById('title').value,
+            company: document.getElementById('company').value
+        })
+    }).then(() => loadJobs());
+}
+
+loadJobs();
+</script>
+
+</body>
+</html>
